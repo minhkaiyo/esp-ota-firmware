@@ -4,8 +4,8 @@
     "url": "https://github.com/minhkaiyo/esp-ota-firmware/releases/download/v1.0.0/esp_cloud_ota_hub.bin"
   },
   "esp8266": {
-    "version": "0.0.0",
-    "url": "",
+    "version": "1.0.0",
+    "url": "https://github.com/minhkaiyo/esp-ota-firmware/releases/download/esp8266-v1.0.0/esp8266_blink_d8.bin",
     "address": "0x00000"
   }
 }
