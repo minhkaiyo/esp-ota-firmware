@@ -1,0 +1,11 @@
+{
+  "esp32": {
+    "version": "1.0.0",
+    "url": "https://github.com/minhkaiyo/esp-ota-firmware/releases/download/v1.0.0/esp_cloud_ota_hub.bin"
+  },
+  "esp8266": {
+    "version": "0.0.0",
+    "url": "",
+    "address": "0x00000"
+  }
+}
