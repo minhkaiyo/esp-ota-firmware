@@ -1,0 +1,45 @@
+name: Build and Release ESP8266 Blink D8
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'esp8266_blink_d8/**'
+      - '.github/workflows/build_esp8266.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP8266 core
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp8266:esp8266
+
+      - name: Compile ESP8266 Blink D8
+        run: |
+          arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 --output-dir build esp8266_blink_d8
+          ls -lh build/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view esp8266-v1.0.0 >/dev/null 2>&1; then
+            gh release upload esp8266-v1.0.0 "build/esp8266_blink_d8.ino.bin#esp8266_blink_d8.bin" --clobber
+          else
+            gh release create esp8266-v1.0.0 "build/esp8266_blink_d8.ino.bin#esp8266_blink_d8.bin" \
+              --title "ESP8266 Blink D8 v1.0.0" \
+              --notes "Blink LED at D8 (GPIO15) 500ms"
+          fi
