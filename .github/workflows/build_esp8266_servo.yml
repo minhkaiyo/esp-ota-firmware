@@ -37,10 +37,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view esp8266-v1.1.0 >/dev/null 2>&1; then
-            gh release upload esp8266-v1.1.0 "build/esp8266_servo_d1.bin" --clobber
+          if gh release view esp8266-v1.2.0 >/dev/null 2>&1; then
+            gh release upload esp8266-v1.2.0 "build/esp8266_servo_d1.bin" --clobber
           else
-            gh release create esp8266-v1.1.0 "build/esp8266_servo_d1.bin" \
-              --title "ESP8266 Servo D1 v1.1.0" \
-              --notes "ESP8266 UART Servo controller on D1 (GPIO5) and LED on D8 (GPIO15)"
+            gh release create esp8266-v1.2.0 "build/esp8266_servo_d1.bin" \
+              --title "ESP8266 Servo D1 v1.2.0" \
+              --notes "ESP8266 UART Servo 360/180 controller on D1 (GPIO5) and LED on D8 (GPIO15) - boot unattached/LOW, STOP/SPIN/PULSE/SERVO/SWEEP/LED/PING"
           fi
